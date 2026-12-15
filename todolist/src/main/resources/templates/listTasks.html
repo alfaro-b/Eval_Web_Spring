@@ -74,9 +74,9 @@
                                 <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
                             </p>
 
-                            <!-- Formulaire de modification du statut -->
+                                <!-- Formulaire de modification du statut -->
                             <form method="post" th:action="@{/task/status}"
-                                  class="d-flex gap-2 align-items-center">
+                                  class="d-flex gap-2 align-items-center mt-3 mb-3">
 
                                 <!-- Identifiant de la tâche -->
                                 <input type="hidden" name="id" th:value="${task.id}">
@@ -106,6 +106,14 @@
                                     Valider
                                 </button>
 
+                            </form>
+
+                            <!-- Formulaire de suppression de la tâche -->
+                            <form th:action="@{/task/delete}" method="post">
+                                <input type="hidden" name="id" th:value="${task.id}">
+                                <button type="submit" class="btn btn-outline-danger">
+                                    Supprimer la tâche
+                                </button>
                             </form>
 
                         </div>
@@ -151,7 +159,7 @@
 
                             <!-- Formulaire de modification du statut -->
                             <form method="post" th:action="@{/task/status}"
-                                  class="d-flex gap-2 align-items-center">
+                                  class="d-flex gap-2 align-items-center mt-3 mb-3">
 
                                 <!-- Identifiant de la tâche -->
                                 <input type="hidden" name="id" th:value="${task.id}">
@@ -181,6 +189,15 @@
                                     Valider
                                 </button>
 
+                            </form>
+
+
+                            <!-- Formulaire de suppression de la tâche -->
+                            <form th:action="@{/task/delete}" method="post">
+                                <input type="hidden" name="id" th:value="${task.id}">
+                                <button type="submit" class="btn btn-outline-danger">
+                                    Supprimer la tâche
+                                </button>
                             </form>
 
                         </div>
@@ -226,7 +243,7 @@
 
                             <!-- Formulaire de modification du statut -->
                             <form method="post" th:action="@{/task/status}"
-                                  class="d-flex gap-2 align-items-center">
+                                  class="d-flex gap-2 align-items-center mt-3 mb-3">
 
                                 <!-- Identifiant de la tâche -->
                                 <input type="hidden" name="id" th:value="${task.id}">
@@ -256,6 +273,15 @@
                                     Valider
                                 </button>
 
+                            </form>
+
+
+                            <!-- Formulaire de suppression de la tâche -->
+                            <form th:action="@{/task/delete}" method="post">
+                                <input type="hidden" name="id" th:value="${task.id}">
+                                <button type="submit" class="btn btn-outline-danger">
+                                    Supprimer la tâche
+                                </button>
                             </form>
 
                         </div>

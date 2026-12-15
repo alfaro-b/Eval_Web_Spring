@@ -84,4 +84,16 @@ public class TaskController {
         return "redirect:/index";
     }
 
+    /**
+     * Supprime une tâche existante.
+     *
+     * @param id identifiant de la tâche à supprimer
+     * @return redirection vers la page d'accueil
+     */
+    @PostMapping("/task/delete")
+    public String deleteTask(@RequestParam("id") Long id) {
+        taskService.deleteTask(id);
+        return "redirect:/index";
+    }
+
 }
