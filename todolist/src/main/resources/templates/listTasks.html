@@ -1,34 +1,153 @@
 <!DOCTYPE html>
 <html lang="fr"
-      xmlns:th="http://www.thymeleaf.org"
->
+      xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Chargement de la feuille de style Bootstrap -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+
     <title>Mes tâches</title>
 </head>
 
 <body>
 
-    <h1>Mes tâches</h1>
+<div class="container mt-4">
 
-    <h2>ToDo</h2>
+    <h1 class="mb-4">Mes tâches</h1>
 
-    <p th:each="task : ${todoTasks}">
-        <span th:text="${task.name}"></span>
-    </p>
+    <div class="row">
 
-    <h2>In Progress</h2>
+        <!-- Colonne ToDo -->
+        <div class="col-md-4">
 
-    <p th:each="task : ${inProgressTasks}">
-        <span th:text="${task.name}"></span>
-    </p>
+            <!-- Carte principale du statut -->
+            <div class="card h-100 bg-danger-subtle">
 
-    <h2>Done</h2>
+                <!-- En-tête de la colonne -->
+                <div class="card-header text-center">
+                    <h2>ToDo</h2>
+                </div>
 
-    <p th:each="task : ${doneTasks}">
-        <span th:text="${task.name}"></span>
-    </p>
+                <!-- Contenu de la colonne -->
+                <div class="card-body">
+
+                    <!-- Carte individuelle de chaque tâche -->
+                    <div class="card mb-3" th:each="task : ${todoTasks}">
+                        <div class="card-body">
+
+                            <!-- Nom de la tâche -->
+                            <h5 class="card-title" th:text="${task.name}"></h5>
+
+                            <!-- Description -->
+                            <p class="card-text" th:text="${task.description}"></p>
+
+                            <!-- Catégorie -->
+                            <p>
+                                <strong>Catégorie : </strong>
+                                <span th:text="${task.category != null ? task.category.name : 'Sans catégorie'}"></span>
+                            </p>
+
+                            <!-- Date d'échéance -->
+                            <p>
+                                <strong>Échéance : </strong>
+                                <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Colonne In Progress -->
+        <div class="col-md-4">
+            <div class="card h-100 bg-warning-subtle">
+
+                <!-- En-tête de la colonne -->
+                <div class="card-header text-center">
+                    <h2>In Progress</h2>
+                </div>
+
+                <!-- Contenu de la colonne -->
+                <div class="card-body">
+
+                    <!-- Carte individuelle de chaque tâche -->
+                    <div class="card mb-3" th:each="task : ${inProgressTasks}">
+                        <div class="card-body">
+
+                            <!-- Nom de la tâche -->
+                            <h5 class="card-title" th:text="${task.name}"></h5>
+
+                            <!-- Description -->
+                            <p class="card-text" th:text="${task.description}"></p>
+
+                            <!-- Catégorie -->
+                            <p>
+                                <strong>Catégorie : </strong>
+                                <span th:text="${task.category != null ? task.category.name : 'Sans catégorie'}"></span>
+                            </p>
+
+                            <!-- Date d'échéance -->
+                            <p>
+                                <strong>Échéance : </strong>
+                                <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Colonne Done -->
+        <div class="col-md-4">
+            <div class="card h-100 bg-success-subtle">
+
+                <!-- En-tête de la colonne -->
+                <div class="card-header text-center">
+                    <h2>Done</h2>
+                </div>
+
+                <!-- Contenu de la colonne -->
+                <div class="card-body">
+
+                    <!-- Carte individuelle de chaque tâche -->
+                    <div class="card mb-3" th:each="task : ${doneTasks}">
+                        <div class="card-body">
+
+                            <!-- Nom de la tâche -->
+                            <h5 class="card-title" th:text="${task.name}"></h5>
+
+                            <!-- Description -->
+                            <p class="card-text" th:text="${task.description}"></p>
+
+                            <!-- Catégorie -->
+                            <p>
+                                <strong>Catégorie : </strong>
+                                <span th:text="${task.category != null ? task.category.name : 'Sans catégorie'}"></span>
+                            </p>
+
+                            <!-- Date d'échéance -->
+                            <p>
+                                <strong>Échéance : </strong>
+                                <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 
