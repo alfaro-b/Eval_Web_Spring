@@ -56,6 +56,40 @@
                                 <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
                             </p>
 
+                            <!-- Formulaire de modification du statut -->
+                            <form method="post" th:action="@{/task/status}"
+                                  class="d-flex gap-2 align-items-center">
+
+                                <!-- Identifiant de la tâche -->
+                                <input type="hidden" name="id" th:value="${task.id}">
+
+                                <!-- Sélection du statut -->
+                                <select name="status" class="form-select form-select-sm">
+
+                                    <option value="TODO"
+                                            th:selected="${task.status.name() == 'TODO'}">
+                                        ToDo
+                                    </option>
+
+                                    <option value="IN_PROGRESS"
+                                            th:selected="${task.status.name() == 'IN_PROGRESS'}">
+                                        In Progress
+                                    </option>
+
+                                    <option value="DONE"
+                                            th:selected="${task.status.name() == 'DONE'}">
+                                        Done
+                                    </option>
+
+                                </select>
+
+                                <!-- Validation du changement de statut -->
+                                <button type="submit" class="btn btn-secondary btn-sm">
+                                    Valider
+                                </button>
+
+                            </form>
+
                         </div>
                     </div>
 
@@ -97,6 +131,40 @@
                                 <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
                             </p>
 
+                            <!-- Formulaire de modification du statut -->
+                            <form method="post" th:action="@{/task/status}"
+                                  class="d-flex gap-2 align-items-center">
+
+                                <!-- Identifiant de la tâche -->
+                                <input type="hidden" name="id" th:value="${task.id}">
+
+                                <!-- Sélection du statut -->
+                                <select name="status" class="form-select form-select-sm">
+
+                                    <option value="TODO"
+                                            th:selected="${task.status.name() == 'TODO'}">
+                                        ToDo
+                                    </option>
+
+                                    <option value="IN_PROGRESS"
+                                            th:selected="${task.status.name() == 'IN_PROGRESS'}">
+                                        In Progress
+                                    </option>
+
+                                    <option value="DONE"
+                                            th:selected="${task.status.name() == 'DONE'}">
+                                        Done
+                                    </option>
+
+                                </select>
+
+                                <!-- Validation du changement de statut -->
+                                <button type="submit" class="btn btn-secondary btn-sm">
+                                    Valider
+                                </button>
+
+                            </form>
+
                         </div>
                     </div>
 
@@ -137,6 +205,40 @@
                                 <strong>Échéance : </strong>
                                 <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
                             </p>
+
+                            <!-- Formulaire de modification du statut -->
+                            <form method="post" th:action="@{/task/status}"
+                                  class="d-flex gap-2 align-items-center">
+
+                                <!-- Identifiant de la tâche -->
+                                <input type="hidden" name="id" th:value="${task.id}">
+
+                                <!-- Sélection du statut -->
+                                <select name="status" class="form-select form-select-sm">
+
+                                    <option value="TODO"
+                                            th:selected="${task.status.name() == 'TODO'}">
+                                        ToDo
+                                    </option>
+
+                                    <option value="IN_PROGRESS"
+                                            th:selected="${task.status.name() == 'IN_PROGRESS'}">
+                                        In Progress
+                                    </option>
+
+                                    <option value="DONE"
+                                            th:selected="${task.status.name() == 'DONE'}">
+                                        Done
+                                    </option>
+
+                                </select>
+
+                                <!-- Validation du changement de statut -->
+                                <button type="submit" class="btn btn-secondary btn-sm">
+                                    Valider
+                                </button>
+
+                            </form>
 
                         </div>
                     </div>
