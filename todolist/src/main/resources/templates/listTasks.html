@@ -18,6 +18,24 @@
 
     <h1 class="mb-4">Mes tâches</h1>
 
+    <div class="card-body">
+        <!-- Formulaire de recherche par mot-clé -->
+        <form th:action="@{/index}" method="get">
+            <div class="input-group mb-3">
+                <input
+                        id="keyword"
+                        type="text"
+                        name="keyword"
+                        th:value="${keyword}"
+                        class="form-control"
+                        placeholder="Rechercher une tâche, par mot-clé">
+                <button type="submit" class="btn btn-primary">
+                    Rechercher
+                </button>
+            </div>
+        </form>
+    </div>
+
     <div class="row">
 
         <!-- Colonne ToDo -->

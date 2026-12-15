@@ -1,14 +1,18 @@
 package fr.fms.todolist.web;
 
+import fr.fms.todolist.entities.Task;
 import fr.fms.todolist.entities.TaskStatus;
 import fr.fms.todolist.service.CategoryService;
 import fr.fms.todolist.service.TaskService;
+import org.springframework.boot.tomcat.autoconfigure.WebSocketTomcatWebServerFactoryCustomizer;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
 
 
 /**
@@ -21,6 +25,7 @@ public class TaskController {
 
     private final TaskService taskService;
     private final CategoryService categoryService;
+    private final WebSocketTomcatWebServerFactoryCustomizer webSocketTomcatWebServerFactoryCustomizer;
 
     // ==================== CONSTRUCTEUR ====================
 
@@ -30,9 +35,10 @@ public class TaskController {
      * @param taskService service de gestion des tâches
      * @param categoryService service de gestion des catégories
      */
-    public TaskController(TaskService taskService, CategoryService categoryService) {
+    public TaskController(TaskService taskService, CategoryService categoryService, WebSocketTomcatWebServerFactoryCustomizer webSocketTomcatWebServerFactoryCustomizer) {
         this.taskService = taskService;
         this.categoryService = categoryService;
+        this.webSocketTomcatWebServerFactoryCustomizer = webSocketTomcatWebServerFactoryCustomizer;
     }
 
     // ==================== METHODES ====================
@@ -44,15 +50,19 @@ public class TaskController {
      * @return nom de la vue
      */
     @GetMapping("/index")
-    public String index(Model model) {
+    public String index(Model model,
+                        @RequestParam(name = "keyword", defaultValue = "") String keyword) {
+
         model.addAttribute("todoTasks",
-                taskService.getTasksByStatus(TaskStatus.TODO));
+                taskService.getTasksByStatus(keyword, TaskStatus.TODO));
 
         model.addAttribute("inProgressTasks",
-                taskService.getTasksByStatus(TaskStatus.IN_PROGRESS));
+                taskService.getTasksByStatus(keyword, TaskStatus.IN_PROGRESS));
 
         model.addAttribute("doneTasks",
-                taskService.getTasksByStatus(TaskStatus.DONE));
+                taskService.getTasksByStatus(keyword, TaskStatus.DONE));
+
+        model.addAttribute("keyword", keyword);
 
         return "listTasks";
     }

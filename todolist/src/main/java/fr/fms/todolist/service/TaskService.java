@@ -5,6 +5,7 @@ import fr.fms.todolist.entities.Task;
 import fr.fms.todolist.entities.TaskStatus;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -96,13 +97,28 @@ public class TaskService {
     }
 
     /**
-     * Récupère les tâches correspondant à un statut donné.
+     * Recherche les tâches par mot-clé et par statut.
      *
-     * @param taskStatus statut recherché
-     * @return liste des tâches possédant ce statut
+     * @param keyword mot-clé recherché
+     * @param taskStatus statut des tâches recherchées
+     * @return liste des tâches correspondantes
      */
-    public List<Task> getTasksByStatus(TaskStatus taskStatus) {
-        return taskRepository.findByStatus(taskStatus);
+    public List<Task> getTasksByStatus(String keyword, TaskStatus taskStatus) {
+
+        // Recherche des tâches correspondant au mot-clé
+        List<Task> tasks = searchTasks(keyword);
+
+        // Création d'une liste pour les tâches du statut demandé
+        List<Task> filteredTasks = new ArrayList<>();
+
+        // Filtrage des tâches par statut
+        for (Task task : tasks) {
+            if (task.getStatus() == taskStatus) {
+                filteredTasks.add(task);
+            }
+        }
+
+        return filteredTasks;
     }
 
 }
