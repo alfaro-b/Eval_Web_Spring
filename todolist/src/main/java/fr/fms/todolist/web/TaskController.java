@@ -4,15 +4,14 @@ import fr.fms.todolist.entities.Task;
 import fr.fms.todolist.entities.TaskStatus;
 import fr.fms.todolist.service.CategoryService;
 import fr.fms.todolist.service.TaskService;
-import org.springframework.boot.tomcat.autoconfigure.WebSocketTomcatWebServerFactoryCustomizer;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
-import java.util.List;
 
 
 /**
@@ -25,7 +24,6 @@ public class TaskController {
 
     private final TaskService taskService;
     private final CategoryService categoryService;
-    private final WebSocketTomcatWebServerFactoryCustomizer webSocketTomcatWebServerFactoryCustomizer;
 
     // ==================== CONSTRUCTEUR ====================
 
@@ -35,18 +33,18 @@ public class TaskController {
      * @param taskService service de gestion des tâches
      * @param categoryService service de gestion des catégories
      */
-    public TaskController(TaskService taskService, CategoryService categoryService, WebSocketTomcatWebServerFactoryCustomizer webSocketTomcatWebServerFactoryCustomizer) {
+    public TaskController(TaskService taskService, CategoryService categoryService) {
         this.taskService = taskService;
         this.categoryService = categoryService;
-        this.webSocketTomcatWebServerFactoryCustomizer = webSocketTomcatWebServerFactoryCustomizer;
     }
 
     // ==================== METHODES ====================
 
     /**
-     * Affiche les tâches réparties selon leur statut.
+     * Affiche les tâches réparties selon leur statut et permet une recherche par mot-clé.
      *
      * @param model modèle contenant les données transmises à la vue
+     * @param keyword mot-clé recherché
      * @return nom de la vue
      */
     @GetMapping("/index")
@@ -74,7 +72,7 @@ public class TaskController {
      * @param taskStatus nouveau statut de la tâche
      * @return redirection vers la page d'accueil
      */
-    @PostMapping("task/status")
+    @PostMapping("/task/status")
     public String updateStatus(
             @RequestParam("id") Long id,
             @RequestParam("status") TaskStatus taskStatus) {
@@ -93,6 +91,44 @@ public class TaskController {
     @PostMapping("/task/delete")
     public String deleteTask(@RequestParam("id") Long id) {
         taskService.deleteTask(id);
+        return "redirect:/index";
+    }
+
+    /**
+     * Affiche le formulaire de création d'une tâche.
+     *
+     * @param model modèle contenant les données transmises à la vue
+     * @return nom de la vue du formulaire
+     */
+    @GetMapping("/task")
+    public String task(Model model) {
+
+        model.addAttribute("task", new Task());
+        model.addAttribute("categories", categoryService.getAllCategories());
+
+        return "task";
+    }
+
+    /**
+     * Enregistre une tâche après validation des données saisies.
+     *
+     * @param task tâche à enregistrer
+     * @param bindingResult résultat de la validation
+     * @param model modèle contenant les données transmises à la vue
+     * @return formulaire en cas d'erreur ou redirection vers l'accueil
+     */
+    @PostMapping("/task/save")
+    public String saveTask(@ModelAttribute("task") @Valid Task task,
+                           BindingResult bindingResult,
+                           Model model) {
+
+        if(bindingResult.hasErrors()) {
+            model.addAttribute("categories", categoryService.getAllCategories());
+            return "task";
+        }
+
+        taskService.saveTask(task);
+
         return "redirect:/index";
     }
 

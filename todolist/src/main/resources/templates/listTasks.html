@@ -14,6 +14,24 @@
 
 <body>
 
+<!-- Barre de navigation -->
+<nav class="navbar bg-body-tertiary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/index}">
+            TodoList
+        </a>
+
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link" th:href="@{/index}">
+                Accueil
+            </a>
+            <a class="nav-link" th:href="@{/task}">
+                Ajouter une tâche
+            </a>
+        </div>
+    </div>
+</nav>
+
 <div class="container mt-4">
 
     <h1 class="mb-4">Mes tâches</h1>
