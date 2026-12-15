@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mes tâches</title>
+</head>
+
+<body>
+
+    <h1>Mes tâches</h1>
+
+    <h2>ToDo</h2>
+
+    <p th:each="task : ${todoTasks}">
+        <span th:text="${task.name}"></span>
+    </p>
+
+    <h2>In Progress</h2>
+
+    <p th:each="task : ${inProgressTasks}">
+        <span th:text="${task.name}"></span>
+    </p>
+
+    <h2>Done</h2>
+
+    <p th:each="task : ${doneTasks}">
+        <span th:text="${task.name}"></span>
+    </p>
+
+</body>
+
+</html>
