@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -32,6 +33,9 @@ public class Task {
 
     private String description;
 
+    // Utilise le format ISO (yyyy-MM-dd) pour assurer la compatibilité
+    // avec le champ HTML de type date, notamment lors de la modification.
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dueDate;
 
     // Statut de la tâche, initialisé par défaut à TODO
