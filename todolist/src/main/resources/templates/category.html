@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title th:text="${category.id == null ? 'Ajout d’une catégorie' : 'Modification d’une catégorie'}"></title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container mt-4">
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2 th:text="${category.id == null ? 'Ajouter une catégorie' : 'Modifier une catégorie'}"></h2>
+            </div>
+
+            <div class="card-body">
+
+                <!--
+                    Formulaire commun à la création et à la modification.
+                    th:object associe le formulaire à l'objet Category transmis par le contrôleur.
+                -->
+                <form th:action="@{/category/save}"
+                      th:object="${category}"
+                      method="post">
+
+                    <!--
+                        Conservation de l'identifiant lors de l'enregistrement.
+                        Identifiant null : création.
+                        Identifiant existant : modification.
+                    -->
+                    <input type="hidden" th:field="*{id}">
+
+                    <!-- Nom de la catégorie -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            Nom *
+                        </label>
+                        <!--
+                            th:field lie le champ à la propriété name de l'objet Category.
+                            th:errorclass ajoute la classe Bootstrap is-invalid en cas d'erreur.
+                        -->
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{name}"
+                               th:errorclass="is-invalid">
+
+                        <!--
+                            Affichage des erreurs associées au champ name :
+                            contraintes de validation (@Valid) ou erreurs métier (rejectValue).
+                        -->
+                        <div class="invalid-feedback"
+                             th:errors="*{name}"></div>
+                    </div>
+
+                    <!-- Boutons d'action -->
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer la catégorie
+                    </button>
+
+                    <a th:href="@{/categories}" class="btn btn-outline-secondary">
+                        Annuler
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    </div> <!-- Fin du container -->
+
+</main>
+
+</body>
+</html>

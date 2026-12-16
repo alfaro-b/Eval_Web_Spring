@@ -1,10 +1,15 @@
 package fr.fms.todolist.web;
 
+import fr.fms.todolist.entities.Category;
 import fr.fms.todolist.service.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
-
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
 /**
@@ -28,7 +33,7 @@ public class CategoryController {
         this.categoryService = categoryService;
     }
 
-    // ==================== METHODES ====================
+    // ==================== MÉTHODES ====================
 
     /**
      * Affiche la liste des catégories.
@@ -40,6 +45,66 @@ public class CategoryController {
     public String categories(Model model) {
         model.addAttribute("categories", categoryService.getAllCategories());
         return "listCategories";
+    }
+
+    /**
+     * Affiche le formulaire de création ou de modification d'une catégorie.
+     *
+     * @param model modèle contenant les données transmises à la vue
+     * @param id identifiant facultatif de la catégorie à modifier
+     * @return nom de la vue du formulaire
+     */
+    @GetMapping("/category")
+    public String category(Model model,
+                           @RequestParam(name="id", required = false) Long id) {
+        Category category;
+
+        if (id == null) {
+            // Création d'une nouvelle catégorie
+            category = new Category();
+        } else {
+            // Récupération de la catégorie existante
+            category = categoryService.getCategoryById(id).orElseThrow(() -> new IllegalArgumentException("La catégorie n'existe pas."));
+        }
+
+        model.addAttribute("category", category);
+
+        return "category";
+    }
+
+    /**
+     * Enregistre une catégorie après validation des données saisies et vérification des règles métier.
+     *
+     * @param category catégorie à enregistrer
+     * @param bindingResult résultat de la validation
+     * @return formulaire en cas d'erreur ou redirection vers la liste des catégories
+     */
+    @PostMapping("/category/save")
+    public String saveCategory(@ModelAttribute("category") @Valid Category category,
+                               BindingResult bindingResult) {
+
+        // @Valid déclenche la validation des contraintes définies dans l'entité.
+        // BindingResult contient les éventuelles erreurs de validation.
+
+        // Retour au formulaire si les données saisies sont invalides
+        if(bindingResult.hasErrors()) {
+            return "category";
+        }
+
+        try {
+            // Enregistrement après vérification des règles métier dans le service
+            categoryService.saveCategory(category);
+        } catch (IllegalArgumentException e) {
+            // Ajout manuel d'une erreur de validation sur le champ "name".
+            // "duplicate" correspond au code choisi pour identifier l'erreur.
+            // e.getMessage() récupère le message de l'exception levée par le service.
+            // Le message sera affiché dans le formulaire grâce à th:errors.
+            bindingResult.rejectValue("name", "duplicate", e.getMessage());
+            return "category";
+        }
+
+        // Redirection après enregistrement réussi
+        return "redirect:/categories";
     }
 
 }
