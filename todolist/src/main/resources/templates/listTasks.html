@@ -14,41 +14,63 @@
 
     <div class="container mt-4">
 
-        <h1 class="mb-4">Mes tâches</h1>
+        <div class="card">
 
-        <!-- Formulaire de recherche par mot-clé -->
-        <form th:action="@{/index}" method="get">
-
-            <div class="input-group mb-3">
-
-                <input id="keyword"
-                       type="text"
-                       name="keyword"
-                       th:value="${keyword}"
-                       class="form-control"
-                       placeholder="Rechercher une tâche, par mot-clé">
-
-                <button type="submit" class="btn btn-primary">
-                    Rechercher
-                </button>
-
-            </div>
-        </form>
-
-        <div class="row">
-
-            <!-- Colonne ToDo -->
-            <div th:replace="~{fragments/taskColumn :: taskColumn('ToDo', 'bg-danger-subtle', ${todoTasks})}">
+            <!-- En-tête de la carte principale -->
+            <div class="card-header bg-body-secondary">
+                <h1 class="mb-0">Mes tâches</h1>
             </div>
 
-            <!-- Colonne In Progress -->
-            <div th:replace="~{fragments/taskColumn :: taskColumn('In Progress', 'bg-warning-subtle', ${inProgressTasks})}">
-            </div>
+            <!-- Contenu de la carte principale -->
+            <div class="card-body">
 
-            <!-- Colonne Done -->
-            <div th:replace="~{fragments/taskColumn :: taskColumn('Done', 'bg-success-subtle', ${doneTasks})}">
-            </div>
+                <!-- Barre de recherche et bouton d'ajout -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
 
+                    <!-- Formulaire de recherche par mot-clé -->
+                    <form th:action="@{/index}" method="get" class="col-md-6">
+
+                        <div class="d-flex gap-3">
+
+                            <input id="keyword"
+                                   type="text"
+                                   name="keyword"
+                                   th:value="${keyword}"
+                                   class="form-control"
+                                   placeholder="Rechercher une tâche, par mot-clé">
+
+                            <button type="submit" class="btn btn-secondary">
+                                Rechercher
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <!-- Bouton d'ajout d'une tâche -->
+                    <a class="btn btn-secondary" th:href="@{/task}">
+                        + Ajouter une tâche
+                    </a>
+
+                </div>
+
+                <!-- Affichage des tâches par statut -->
+                <div class="row">
+
+                    <!-- Colonne ToDo -->
+                    <div th:replace="~{fragments/taskColumn :: taskColumn('ToDo', 'bg-danger-subtle', ${todoTasks})}">
+                    </div>
+
+                    <!-- Colonne In Progress -->
+                    <div th:replace="~{fragments/taskColumn :: taskColumn('In Progress', 'bg-warning-subtle', ${inProgressTasks})}">
+                    </div>
+
+                    <!-- Colonne Done -->
+                    <div th:replace="~{fragments/taskColumn :: taskColumn('Done', 'bg-success-subtle', ${doneTasks})}">
+                    </div>
+
+                </div>
+            </div>
         </div>
 
     </div>
