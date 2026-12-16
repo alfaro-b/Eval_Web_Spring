@@ -1,7 +1,6 @@
 package fr.fms.todolist.dao;
 
 import fr.fms.todolist.entities.Task;
-import fr.fms.todolist.entities.TaskStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -21,14 +20,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
      */
     List<Task> findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
             String name, String description);
-
-    /**
-     * Recherche les tâches selon leur statut.
-     *
-     * @param status statut des tâches recherchées
-     * @return liste des tâches correspondant au statut
-     */
-    List<Task> findByStatus(TaskStatus status);
 
     /**
      * Vérifie si une catégorie est associée à au moins une tâche.
