@@ -9,7 +9,7 @@
     <!-- Chargement de la feuille de style Bootstrap -->
     <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
 
-    <title>Ajout d'une tâche</title>
+    <title th:text="${task.id == null ? 'Ajout d’une tâche' : 'Modification d’une tâche'}"></title>
 </head>
 
 <body>
@@ -19,7 +19,7 @@
     <div class="card">
 
         <div class="card-header">
-            <h2>Ajouter une tâche</h2>
+            <h2 th:text="${task.id == null ? 'Ajouter une tâche' : 'Modifier une tâche'}"></h2>
         </div>
 
         <div class="card-body">
@@ -27,6 +27,9 @@
             <form th:action="@{/task/save}"
                   th:object="${task}"
                   method="post">
+
+                <!-- Identifiant de la tâche -->
+                <input type="hidden" th:field="*{id}">
 
                 <!-- Nom de la tâche -->
                 <div class="mb-3">

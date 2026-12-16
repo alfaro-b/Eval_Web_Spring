@@ -126,6 +126,12 @@
 
                             </form>
 
+                            <!-- Lien vers le formulaire de modification -->
+                            <a class="btn btn-outline-primary"
+                               th:href="@{/task(id=${task.id})}">
+                                Modifier
+                            </a>
+
                             <!-- Formulaire de suppression de la tâche -->
                             <form th:action="@{/task/delete}" method="post">
                                 <input type="hidden" name="id" th:value="${task.id}">
@@ -209,6 +215,11 @@
 
                             </form>
 
+                            <!-- Lien vers le formulaire de modification -->
+                            <a class="btn btn-outline-primary"
+                               th:href="@{/task(id=${task.id})}">
+                                Modifier
+                            </a>
 
                             <!-- Formulaire de suppression de la tâche -->
                             <form th:action="@{/task/delete}" method="post">
@@ -293,6 +304,11 @@
 
                             </form>
 
+                            <!-- Lien vers le formulaire de modification -->
+                            <a class="btn btn-outline-primary"
+                               th:href="@{/task(id=${task.id})}">
+                                Modifier
+                            </a>
 
                             <!-- Formulaire de suppression de la tâche -->
                             <form th:action="@{/task/delete}" method="post">

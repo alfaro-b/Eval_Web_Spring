@@ -95,15 +95,26 @@ public class TaskController {
     }
 
     /**
-     * Affiche le formulaire de création d'une tâche.
+     * Affiche le formulaire de création ou de modification d'une tâche.
      *
      * @param model modèle contenant les données transmises à la vue
+     * @param id identifiant facultatif de la tâche à modifier
      * @return nom de la vue du formulaire
      */
     @GetMapping("/task")
-    public String task(Model model) {
+    public String task(Model model,
+                       @RequestParam(name="id", required = false) Long id) {
+        Task task;
 
-        model.addAttribute("task", new Task());
+        if (id == null) {
+            // Création d'une nouvelle tâche
+            task = new Task();
+        } else {
+            // Récupération de la tâche existante
+            task = taskService.getTaskById(id).orElseThrow(() -> new IllegalArgumentException("La tâche n'existe pas."));
+        }
+
+        model.addAttribute("task", task);
         model.addAttribute("categories", categoryService.getAllCategories());
 
         return "task";
