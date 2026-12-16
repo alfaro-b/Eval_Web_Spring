@@ -1,0 +1,106 @@
+
+<!-- Fragment paramétrable d'une colonne de tâches -->
+<div xmlns:th="http://www.thymeleaf.org"
+     class="col-md-4"
+     th:fragment="taskColumn(title, color, tasks)">
+
+    <!-- Carte principale du statut -->
+    <div class="card h-100" th:classappend="${color}">
+
+        <!-- En-tête de la colonne -->
+        <div class="card-header text-center">
+            <h2 th:text="${title}"></h2>
+        </div>
+
+        <!-- Contenu de la colonne -->
+        <div class="card-body">
+
+            <!-- Carte individuelle de chaque tâche -->
+            <div class="card mb-3" th:each="task : ${tasks}">
+                <div class="card-body">
+
+                    <!-- Nom de la tâche -->
+                    <h5 class="card-title"
+                        th:text="${task.name}"></h5>
+
+                    <!-- Description -->
+                    <p class="card-text"
+                       th:text="${task.description}"></p>
+
+                    <!-- Catégorie -->
+                    <p>
+                        <strong>Catégorie : </strong>
+                        <span th:text="${task.category != null ? task.category.name : 'Sans catégorie'}"></span>
+                    </p>
+
+                    <!-- Date d'échéance -->
+                    <p>
+                        <strong>Échéance : </strong>
+                        <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
+                    </p>
+
+                    <!-- Formulaire de modification du statut -->
+                    <form method="post" th:action="@{/task/status}"
+                          class="d-flex gap-2 align-items-center my-3">
+
+                        <input type="hidden" name="id"
+                               th:value="${task.id}">
+
+                        <select name="status"
+                                class="form-select form-select-sm">
+
+                            <option value="TODO"
+                                    th:selected="${task.status.name() == 'TODO'}">
+                                ToDo
+                            </option>
+
+                            <option value="IN_PROGRESS"
+                                    th:selected="${task.status.name() == 'IN_PROGRESS'}">
+                                In Progress
+                            </option>
+
+                            <option value="DONE"
+                                    th:selected="${task.status.name() == 'DONE'}">
+                                Done
+                            </option>
+
+                        </select>
+
+                        <button type="submit"
+                                class="btn btn-secondary btn-sm">
+                            Valider
+                        </button>
+
+                    </form>
+
+                    <!-- Boutons de modification et de suppression -->
+                    <div class="d-flex gap-2 align-items-center">
+
+                        <!-- Lien vers le formulaire de modification -->
+                        <a class="btn btn-outline-primary btn-sm"
+                           th:href="@{/task(id=${task.id})}">
+                            Modifier
+                        </a>
+
+                        <!-- Formulaire de suppression de la tâche -->
+                        <form th:action="@{/task/delete}" method="post">
+
+                            <input type="hidden" name="id"
+                                   th:value="${task.id}">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                Supprimer
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+

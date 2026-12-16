@@ -16,298 +16,42 @@
 
         <h1 class="mb-4">Mes tâches</h1>
 
-        <div class="card-body">
-            <!-- Formulaire de recherche par mot-clé -->
-            <form th:action="@{/index}" method="get">
-                <div class="input-group mb-3">
-                    <input
-                            id="keyword"
-                            type="text"
-                            name="keyword"
-                            th:value="${keyword}"
-                            class="form-control"
-                            placeholder="Rechercher une tâche, par mot-clé">
-                    <button type="submit" class="btn btn-primary">
-                        Rechercher
-                    </button>
-                </div>
-            </form>
-        </div>
+        <!-- Formulaire de recherche par mot-clé -->
+        <form th:action="@{/index}" method="get">
+
+            <div class="input-group mb-3">
+
+                <input id="keyword"
+                       type="text"
+                       name="keyword"
+                       th:value="${keyword}"
+                       class="form-control"
+                       placeholder="Rechercher une tâche, par mot-clé">
+
+                <button type="submit" class="btn btn-primary">
+                    Rechercher
+                </button>
+
+            </div>
+        </form>
 
         <div class="row">
 
             <!-- Colonne ToDo -->
-            <div class="col-md-4">
-
-                <!-- Carte principale du statut -->
-                <div class="card h-100 bg-danger-subtle">
-
-                    <!-- En-tête de la colonne -->
-                    <div class="card-header text-center">
-                        <h2>ToDo</h2>
-                    </div>
-
-                    <!-- Contenu de la colonne -->
-                    <div class="card-body">
-
-                        <!-- Carte individuelle de chaque tâche -->
-                        <div class="card mb-3" th:each="task : ${todoTasks}">
-                            <div class="card-body">
-
-                                <!-- Nom de la tâche -->
-                                <h5 class="card-title" th:text="${task.name}"></h5>
-
-                                <!-- Description -->
-                                <p class="card-text" th:text="${task.description}"></p>
-
-                                <!-- Catégorie -->
-                                <p>
-                                    <strong>Catégorie : </strong>
-                                    <span th:text="${task.category != null ? task.category.name : 'Sans catégorie'}"></span>
-                                </p>
-
-                                <!-- Date d'échéance -->
-                                <p>
-                                    <strong>Échéance : </strong>
-                                    <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
-                                </p>
-
-                                    <!-- Formulaire de modification du statut -->
-                                <form method="post" th:action="@{/task/status}"
-                                      class="d-flex gap-2 align-items-center mt-3 mb-3">
-
-                                    <!-- Identifiant de la tâche -->
-                                    <input type="hidden" name="id" th:value="${task.id}">
-
-                                    <!-- Sélection du statut -->
-                                    <select name="status" class="form-select form-select-sm">
-
-                                        <option value="TODO"
-                                                th:selected="${task.status.name() == 'TODO'}">
-                                            ToDo
-                                        </option>
-
-                                        <option value="IN_PROGRESS"
-                                                th:selected="${task.status.name() == 'IN_PROGRESS'}">
-                                            In Progress
-                                        </option>
-
-                                        <option value="DONE"
-                                                th:selected="${task.status.name() == 'DONE'}">
-                                            Done
-                                        </option>
-
-                                    </select>
-
-                                    <!-- Validation du changement de statut -->
-                                    <button type="submit" class="btn btn-secondary btn-sm">
-                                        Valider
-                                    </button>
-
-                                </form>
-
-                                <!-- Lien vers le formulaire de modification -->
-                                <a class="btn btn-outline-primary"
-                                   th:href="@{/task(id=${task.id})}">
-                                    Modifier
-                                </a>
-
-                                <!-- Formulaire de suppression de la tâche -->
-                                <form th:action="@{/task/delete}" method="post">
-                                    <input type="hidden" name="id" th:value="${task.id}">
-                                    <button type="submit" class="btn btn-outline-danger">
-                                        Supprimer la tâche
-                                    </button>
-                                </form>
-
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+            <div th:replace="~{fragments/taskColumn :: taskColumn('ToDo', 'bg-danger-subtle', ${todoTasks})}">
             </div>
 
             <!-- Colonne In Progress -->
-            <div class="col-md-4">
-                <div class="card h-100 bg-warning-subtle">
-
-                    <!-- En-tête de la colonne -->
-                    <div class="card-header text-center">
-                        <h2>In Progress</h2>
-                    </div>
-
-                    <!-- Contenu de la colonne -->
-                    <div class="card-body">
-
-                        <!-- Carte individuelle de chaque tâche -->
-                        <div class="card mb-3" th:each="task : ${inProgressTasks}">
-                            <div class="card-body">
-
-                                <!-- Nom de la tâche -->
-                                <h5 class="card-title" th:text="${task.name}"></h5>
-
-                                <!-- Description -->
-                                <p class="card-text" th:text="${task.description}"></p>
-
-                                <!-- Catégorie -->
-                                <p>
-                                    <strong>Catégorie : </strong>
-                                    <span th:text="${task.category != null ? task.category.name : 'Sans catégorie'}"></span>
-                                </p>
-
-                                <!-- Date d'échéance -->
-                                <p>
-                                    <strong>Échéance : </strong>
-                                    <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
-                                </p>
-
-                                <!-- Formulaire de modification du statut -->
-                                <form method="post" th:action="@{/task/status}"
-                                      class="d-flex gap-2 align-items-center mt-3 mb-3">
-
-                                    <!-- Identifiant de la tâche -->
-                                    <input type="hidden" name="id" th:value="${task.id}">
-
-                                    <!-- Sélection du statut -->
-                                    <select name="status" class="form-select form-select-sm">
-
-                                        <option value="TODO"
-                                                th:selected="${task.status.name() == 'TODO'}">
-                                            ToDo
-                                        </option>
-
-                                        <option value="IN_PROGRESS"
-                                                th:selected="${task.status.name() == 'IN_PROGRESS'}">
-                                            In Progress
-                                        </option>
-
-                                        <option value="DONE"
-                                                th:selected="${task.status.name() == 'DONE'}">
-                                            Done
-                                        </option>
-
-                                    </select>
-
-                                    <!-- Validation du changement de statut -->
-                                    <button type="submit" class="btn btn-secondary btn-sm">
-                                        Valider
-                                    </button>
-
-                                </form>
-
-                                <!-- Lien vers le formulaire de modification -->
-                                <a class="btn btn-outline-primary"
-                                   th:href="@{/task(id=${task.id})}">
-                                    Modifier
-                                </a>
-
-                                <!-- Formulaire de suppression de la tâche -->
-                                <form th:action="@{/task/delete}" method="post">
-                                    <input type="hidden" name="id" th:value="${task.id}">
-                                    <button type="submit" class="btn btn-outline-danger">
-                                        Supprimer la tâche
-                                    </button>
-                                </form>
-
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+            <div th:replace="~{fragments/taskColumn :: taskColumn('In Progress', 'bg-warning-subtle', ${inProgressTasks})}">
             </div>
 
             <!-- Colonne Done -->
-            <div class="col-md-4">
-                <div class="card h-100 bg-success-subtle">
-
-                    <!-- En-tête de la colonne -->
-                    <div class="card-header text-center">
-                        <h2>Done</h2>
-                    </div>
-
-                    <!-- Contenu de la colonne -->
-                    <div class="card-body">
-
-                        <!-- Carte individuelle de chaque tâche -->
-                        <div class="card mb-3" th:each="task : ${doneTasks}">
-                            <div class="card-body">
-
-                                <!-- Nom de la tâche -->
-                                <h5 class="card-title" th:text="${task.name}"></h5>
-
-                                <!-- Description -->
-                                <p class="card-text" th:text="${task.description}"></p>
-
-                                <!-- Catégorie -->
-                                <p>
-                                    <strong>Catégorie : </strong>
-                                    <span th:text="${task.category != null ? task.category.name : 'Sans catégorie'}"></span>
-                                </p>
-
-                                <!-- Date d'échéance -->
-                                <p>
-                                    <strong>Échéance : </strong>
-                                    <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
-                                </p>
-
-                                <!-- Formulaire de modification du statut -->
-                                <form method="post" th:action="@{/task/status}"
-                                      class="d-flex gap-2 align-items-center mt-3 mb-3">
-
-                                    <!-- Identifiant de la tâche -->
-                                    <input type="hidden" name="id" th:value="${task.id}">
-
-                                    <!-- Sélection du statut -->
-                                    <select name="status" class="form-select form-select-sm">
-
-                                        <option value="TODO"
-                                                th:selected="${task.status.name() == 'TODO'}">
-                                            ToDo
-                                        </option>
-
-                                        <option value="IN_PROGRESS"
-                                                th:selected="${task.status.name() == 'IN_PROGRESS'}">
-                                            In Progress
-                                        </option>
-
-                                        <option value="DONE"
-                                                th:selected="${task.status.name() == 'DONE'}">
-                                            Done
-                                        </option>
-
-                                    </select>
-
-                                    <!-- Validation du changement de statut -->
-                                    <button type="submit" class="btn btn-secondary btn-sm">
-                                        Valider
-                                    </button>
-
-                                </form>
-
-                                <!-- Lien vers le formulaire de modification -->
-                                <a class="btn btn-outline-primary"
-                                   th:href="@{/task(id=${task.id})}">
-                                    Modifier
-                                </a>
-
-                                <!-- Formulaire de suppression de la tâche -->
-                                <form th:action="@{/task/delete}" method="post">
-                                    <input type="hidden" name="id" th:value="${task.id}">
-                                    <button type="submit" class="btn btn-outline-danger">
-                                        Supprimer la tâche
-                                    </button>
-                                </form>
-
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+            <div th:replace="~{fragments/taskColumn :: taskColumn('Done', 'bg-success-subtle', ${doneTasks})}">
             </div>
 
         </div>
 
-    </div> <!-- Fin du container -->
+    </div>
 
 </main>
 
