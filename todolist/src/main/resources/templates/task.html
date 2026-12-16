@@ -1,135 +1,135 @@
 <!DOCTYPE html>
 <html lang="fr"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Chargement de la feuille de style Bootstrap -->
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-
     <title th:text="${task.id == null ? 'Ajout d’une tâche' : 'Modification d’une tâche'}"></title>
 </head>
 
 <body>
 
-<div class="container mt-4">
+<main layout:fragment="content">
 
-    <div class="card">
+    <div class="container mt-4">
 
-        <div class="card-header">
-            <h2 th:text="${task.id == null ? 'Ajouter une tâche' : 'Modifier une tâche'}"></h2>
+        <div class="card">
+
+            <div class="card-header">
+                <h2 th:text="${task.id == null ? 'Ajouter une tâche' : 'Modifier une tâche'}"></h2>
+            </div>
+
+            <div class="card-body">
+
+                <form th:action="@{/task/save}"
+                      th:object="${task}"
+                      method="post">
+
+                    <!-- Identifiant de la tâche -->
+                    <input type="hidden" th:field="*{id}">
+
+                    <!-- Nom de la tâche -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            Nom *
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{name}"
+                               th:errorclass="is-invalid">
+
+                        <div class="invalid-feedback"
+                             th:errors="*{name}"></div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label for="description" class="form-label">
+                            Description
+                        </label>
+                        <textarea class="form-control"
+                                  th:field="*{description}"
+                                  rows="3"
+                                  th:errorclass="is-invalid"></textarea>
+
+                        <div class="invalid-feedback"
+                             th:errors="*{description}"></div>
+                    </div>
+
+                    <!-- Date d'échéance -->
+                    <div class="mb-3">
+                        <label for="dueDate" class="form-label">
+                            Date d'échéance
+                        </label>
+                        <input type="date"
+                               class="form-control"
+                               th:field="*{dueDate}"
+                               th:errorclass="is-invalid">
+
+                        <div class="invalid-feedback"
+                             th:errors="*{dueDate}"></div>
+                    </div>
+
+                    <!-- Catégorie -->
+                    <div class="mb-3">
+                        <label for="category" class="form-label">
+                            Catégorie
+                        </label>
+
+                        <select class="form-select"
+                                th:field="*{category}"
+                                th:errorclass="is-invalid">
+
+                            <option value="">Sans catégorie</option>
+
+                            <option th:each="category : ${categories}"
+                                    th:value="${category.id}"
+                                    th:text="${category.name}">
+                            </option>
+
+                        </select>
+
+                        <div class="invalid-feedback"
+                             th:errors="*{category}"></div>
+                    </div>
+
+                    <!-- Statut -->
+                    <div class="mb-3">
+                        <label for="status" class="form-label">
+                            Statut
+                        </label>
+
+                        <select class="form-select"
+                                th:field="*{status}"
+                                th:errorclass="is-invalid">
+
+                            <option value="TODO">ToDo</option>
+                            <option value="IN_PROGRESS">In Progress</option>
+                            <option value="DONE">Done</option>
+
+                        </select>
+
+                        <div class="invalid-feedback"
+                             th:errors="*{status}"></div>
+                    </div>
+
+                    <!-- Boutons d'action -->
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer la tâche
+                    </button>
+
+                    <a th:href="@{/index}" class="btn btn-outline-secondary">
+                        Annuler
+                    </a>
+
+                </form>
+
+            </div>
         </div>
+    </div> <!-- Fin du container -->
 
-        <div class="card-body">
-
-            <form th:action="@{/task/save}"
-                  th:object="${task}"
-                  method="post">
-
-                <!-- Identifiant de la tâche -->
-                <input type="hidden" th:field="*{id}">
-
-                <!-- Nom de la tâche -->
-                <div class="mb-3">
-                    <label for="name" class="form-label">
-                        Nom *
-                    </label>
-                    <input type="text"
-                           class="form-control"
-                           th:field="*{name}"
-                           th:errorclass="is-invalid">
-
-                    <div class="invalid-feedback"
-                         th:errors="*{name}"></div>
-                </div>
-
-                <!-- Description -->
-                <div class="mb-3">
-                    <label for="description" class="form-label">
-                        Description
-                    </label>
-                    <textarea class="form-control"
-                              th:field="*{description}"
-                              rows="3"
-                              th:errorclass="is-invalid"></textarea>
-
-                    <div class="invalid-feedback"
-                         th:errors="*{description}"></div>
-                </div>
-
-                <!-- Date d'échéance -->
-                <div class="mb-3">
-                    <label for="dueDate" class="form-label">
-                        Date d'échéance
-                    </label>
-                    <input type="date"
-                           class="form-control"
-                           th:field="*{dueDate}"
-                           th:errorclass="is-invalid">
-
-                    <div class="invalid-feedback"
-                         th:errors="*{dueDate}"></div>
-                </div>
-
-                <!-- Catégorie -->
-                <div class="mb-3">
-                    <label for="category" class="form-label">
-                        Catégorie
-                    </label>
-
-                    <select class="form-select"
-                            th:field="*{category}"
-                            th:errorclass="is-invalid">
-
-                        <option value="">Sans catégorie</option>
-
-                        <option th:each="category : ${categories}"
-                                th:value="${category.id}"
-                                th:text="${category.name}">
-                        </option>
-
-                    </select>
-
-                    <div class="invalid-feedback"
-                         th:errors="*{category}"></div>
-                </div>
-
-                <!-- Statut -->
-                <div class="mb-3">
-                    <label for="status" class="form-label">
-                        Statut
-                    </label>
-
-                    <select class="form-select"
-                            th:field="*{status}"
-                            th:errorclass="is-invalid">
-
-                        <option value="TODO">ToDo</option>
-                        <option value="IN_PROGRESS">In Progress</option>
-                        <option value="DONE">Done</option>
-
-                    </select>
-
-                    <div class="invalid-feedback"
-                         th:errors="*{status}"></div>
-                </div>
-
-                <!-- Boutons d'action -->
-                <button type="submit" class="btn btn-primary">
-                    Enregistrer la tâche
-                </button>
-
-                <a th:href="@{/index}" class="btn btn-outline-secondary">
-                    Annuler
-                </a>
-
-            </form>
-
-        </div>
-    </div>
-</div>
+</main>
 
 </body>
 </html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Chargement de la feuille de style Bootstrap -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+
+    <title>ToDoList</title>
+</head>
+
+<body>
+
+    <!-- Barre de navigation commune -->
+    <nav class="navbar bg-body-tertiary">
+        <div class="container">
+
+            <a class="navbar-brand" th:href="@{/index}">
+                ToDoList
+            </a>
+
+            <div class="navbar-nav flex-row gap-3">
+
+                <a class="nav-link" th:href="@{/index}">
+                    Mes tâches
+                </a>
+
+                <a class="nav-link" th:href="@{/task}">
+                    Ajouter une tâche
+                </a>
+
+                <a class="nav-link" th:href="@{/categories}">
+                    Catégories
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu spécifique à chaque page -->
+    <main layout:fragment="content">
+    </main>
+
+</body>
+</html>
