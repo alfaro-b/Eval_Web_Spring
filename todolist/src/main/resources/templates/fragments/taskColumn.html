@@ -34,9 +34,13 @@
                     </p>
 
                     <!-- Date d'échéance -->
-                    <p>
+                    <p th:classappend="${task.overdue ? 'text-danger' : ''}">
                         <strong>Échéance : </strong>
                         <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'dd/MM/yyyy') : 'Sans échéance'}"></span>
+                        <!-- Indication d'une échéance dépassée -->
+                        <span th:if="${task.overdue}" class="badge bg-danger">
+                            En retard
+                        </span>
                     </p>
 
                     <!-- Formulaire de modification du statut -->

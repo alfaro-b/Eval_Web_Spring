@@ -43,5 +43,18 @@ public class Task {
     @ManyToOne
     private Category category;
 
+    // ===================== MÉTHODES =====================
+
+    /**
+     * Vérifie si la date d'échéance d'une tâche non terminée est dépassée.
+     *
+     * @return true si la tâche est en retard, false sinon
+     */
+    public boolean isOverdue() {
+
+        return dueDate != null
+                && dueDate.isBefore(LocalDate.now())
+                && status != TaskStatus.DONE;
+    }
 
 }
