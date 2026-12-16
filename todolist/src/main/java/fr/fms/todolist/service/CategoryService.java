@@ -89,7 +89,7 @@ public class CategoryService {
     public void deleteCategory(Long id) {
         if (taskRepository.existsByCategoryId(id)) {
             throw new IllegalStateException(
-                    "Impossible de supprimer une catégorie contenant des tâches.");
+                    "Impossible de supprimer une catégorie contenant des tâches. Veuillez supprimer au préalable les tâches correspondantes");
         }
 
         categoryRepository.deleteById(id);

@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 /**
@@ -104,6 +105,29 @@ public class CategoryController {
         }
 
         // Redirection après enregistrement réussi
+        return "redirect:/categories";
+    }
+
+    /**
+     * Supprime une catégorie existante si aucune tâche ne lui est associée.
+     *
+     * @param id identifiant de la catégorie à supprimer
+     * @param redirectAttributes permet de transmettre un message après redirection
+     * @return redirection vers la page des catégories
+     */
+    @PostMapping("/category/delete")
+    public String deleteCategory(@RequestParam("id") Long id,
+                                 RedirectAttributes redirectAttributes) {
+
+        try {
+            categoryService.deleteCategory(id);
+
+        } catch (IllegalStateException e) {
+
+            // Transmission du message d'erreur après la redirection
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        }
+
         return "redirect:/categories";
     }
 
