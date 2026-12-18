@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 /**
@@ -83,14 +84,20 @@ public class TaskController {
     }
 
     /**
-     * Supprime une tâche existante.
+     * Supprime une tâche existante et transmet un message de confirmation après la suppression.
      *
      * @param id identifiant de la tâche à supprimer
+     * @param redirectAttributes permet de transmettre un message après la redirection
      * @return redirection vers la page d'accueil
      */
     @PostMapping("/task/delete")
-    public String deleteTask(@RequestParam("id") Long id) {
+    public String deleteTask(@RequestParam("id") Long id,
+                             RedirectAttributes redirectAttributes) {
+
         taskService.deleteTask(id);
+
+        redirectAttributes.addFlashAttribute("successMessage", "La tâche a bien été supprimée.");
+
         return "redirect:/index";
     }
 
