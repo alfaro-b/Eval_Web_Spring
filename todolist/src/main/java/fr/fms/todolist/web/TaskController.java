@@ -42,26 +42,35 @@ public class TaskController {
     // ==================== METHODES ====================
 
     /**
-     * Affiche les tâches réparties selon leur statut et permet une recherche par mot-clé.
+     * Affiche les tâches réparties selon leur statut,
+     * avec une recherche par mot-clé et un filtre facultatif par catégorie.
      *
      * @param model modèle contenant les données transmises à la vue
      * @param keyword mot-clé recherché
+     * @param categoryId identifiant de la catégorie sélectionnée, null pour toutes les tâches, -1 pour les tâches sans catégorie
      * @return nom de la vue
      */
     @GetMapping("/index")
     public String index(Model model,
-                        @RequestParam(name = "keyword", defaultValue = "") String keyword) {
+                        @RequestParam(name = "keyword", defaultValue = "") String keyword,
+                        @RequestParam(name = "categoryId", required = false) Long categoryId) {
 
+        // Répartition des tâches par statut selon les critères de recherche
         model.addAttribute("todoTasks",
-                taskService.getTasksByStatus(keyword, TaskStatus.TODO));
+                taskService.getTasksByStatus(keyword, categoryId, TaskStatus.TODO));
 
         model.addAttribute("inProgressTasks",
-                taskService.getTasksByStatus(keyword, TaskStatus.IN_PROGRESS));
+                taskService.getTasksByStatus(keyword, categoryId, TaskStatus.IN_PROGRESS));
 
         model.addAttribute("doneTasks",
-                taskService.getTasksByStatus(keyword, TaskStatus.DONE));
+                taskService.getTasksByStatus(keyword, categoryId, TaskStatus.DONE));
 
+        // Liste des catégories pour alimenter le filtre
+        model.addAttribute("categories", categoryService.getAllCategories());
+
+        // Conservation des critères de recherche dans la vue
         model.addAttribute("keyword", keyword);
+        model.addAttribute("categoryId", categoryId);
 
         return "listTasks";
     }
