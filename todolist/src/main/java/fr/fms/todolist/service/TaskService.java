@@ -87,21 +87,22 @@ public class TaskService {
     }
 
     /**
-     * Recherche les tâches dont le nom ou la description contient le mot-clé, sans distinction de casse.
+     * Recherche les tâches par mot-clé dans le nom ou la description, sans distinction de casse.
+     * Les tâches sont triées par date d'échéance croissante, les tâches sans échéance étant placées à la fin.
      *
      * @param keyword mot-clé recherché
      * @return liste des tâches correspondant à la recherche
      */
     public List<Task> searchTasks(String keyword) {
-        return taskRepository.findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(keyword, keyword);
+        return taskRepository.searchTasks(keyword);
     }
 
     /**
-     * Recherche les tâches par mot-clé et par statut.
+     * Recherche les tâches par mot-clé et par statut en conservant le tri par date d'échéance.
      *
      * @param keyword mot-clé recherché
      * @param taskStatus statut des tâches recherchées
-     * @return liste des tâches correspondantes
+     * @return liste des tâches correspondantes triées par échéance
      */
     public List<Task> getTasksByStatus(String keyword, TaskStatus taskStatus) {
 
