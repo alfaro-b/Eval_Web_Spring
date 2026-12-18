@@ -74,15 +74,18 @@ public class CategoryController {
     }
 
     /**
-     * Enregistre une catégorie après validation des données saisies et vérification des règles métier.
+     * Crée ou modifie une catégorie après validation des données saisies et vérification des règles métier,
+     * puis transmet un message de succès après redirection.
      *
      * @param category catégorie à enregistrer
      * @param bindingResult résultat de la validation
+     * @param redirectAttributes permet de transmettre un message après redirection
      * @return formulaire en cas d'erreur ou redirection vers la liste des catégories
      */
     @PostMapping("/category/save")
     public String saveCategory(@ModelAttribute("category") @Valid Category category,
-                               BindingResult bindingResult) {
+                               BindingResult bindingResult,
+                               RedirectAttributes redirectAttributes) {
 
         // @Valid déclenche la validation des contraintes définies dans l'entité.
         // BindingResult contient les éventuelles erreurs de validation.
@@ -93,8 +96,17 @@ public class CategoryController {
         }
 
         try {
+            // Préparation du message selon le type d'opération
+            String successMessage = category.getId() == null
+                    ? "La catégorie a bien été créée."
+                    : "La catégorie a bien été modifiée.";
+
             // Enregistrement après vérification des règles métier dans le service
             categoryService.saveCategory(category);
+
+            // Transmission du message de succès après redirection
+            redirectAttributes.addFlashAttribute("successMessage", successMessage);
+
         } catch (IllegalArgumentException e) {
             // Ajout manuel d'une erreur de validation sur le champ "name".
             // "duplicate" correspond au code choisi pour identifier l'erreur.
