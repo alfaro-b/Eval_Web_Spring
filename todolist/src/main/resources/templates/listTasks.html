@@ -43,6 +43,13 @@
                                 Rechercher
                             </button>
 
+                            <!-- Réinitialisation de la recherche -->
+                            <a th:href="@{/index}"
+                               th:if="${!keyword.isEmpty()}"
+                               class="btn btn-outline-secondary">
+                                Réinitialiser
+                            </a>
+
                         </div>
 
                     </form>
