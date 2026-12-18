@@ -220,6 +220,7 @@ Le dossier `docs` contient les documents de conception du projet :
 - Expression des besoins.
 - Diagramme de cas d'utilisation.
 - Diagramme de classes.
+- Diagramme de classes global représentant l'architecture en couches, les packages, les classes, les interfaces et leurs relations.
 - Diagramme de séquence.
 - Spécifications fonctionnelles.
 - Spécifications techniques.
