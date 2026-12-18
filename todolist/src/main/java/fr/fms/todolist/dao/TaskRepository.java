@@ -22,25 +22,40 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     boolean existsByCategoryId(Long categoryId);
 
     /**
-     * Recherche les tâches par nom ou description, sans distinctionde casse,
-     * et les trie par date d'échéance croissante.
-     * Les tâches sans échéance sont placées à la fin.
+     * Recherche les tâches par nom ou description, sans distinction de casse,
+     * avec un filtre facultatif par catégorie.
+     * Les tâches sont triées par date d'échéance croissante,
+     * les tâches sans échéance étant placées à la fin.
      *
      * @param keyword mot-clé recherché
-     * @return liste des tâches correspondant à la recherche
+     * @param categoryId identifiant de la catégorie, null pour toutes les tâches, -1 pour les tâches sans catégorie
+     * @return liste des tâches correspondant aux critères de recherche
      */
     // Requête JPQL : utilise l'entité Task et ses attributs.
     // LOWER : permet une recherche sans distinction de casse.
     // LIKE et CONCAT : recherchent le mot-clé dans le texte.
+    // LEFT JOIN : conserve les tâches même si elles n'ont pas de catégorie.
+    // categoryId null : aucun filtre par catégorie.
+    // categoryId -1 : sélection des tâches sans catégorie.
+    // Sinon, filtrage par identifiant de catégorie.
     // ASC : tri par date d'échéance croissante.
     // NULLS LAST : place les tâches sans échéance à la fin.
-    // @Param : associe le paramètre Java au paramètre de la requête.
+    // @Param : associe le paramètre Java au paramètre nommé (:paramètre) de la requête.
     @Query("""
         SELECT task FROM Task task
-        WHERE LOWER(task.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
-        OR LOWER(task.description) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        LEFT JOIN task.category category
+        WHERE (
+            LOWER(task.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            OR LOWER(task.description) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        )
+        AND (
+            :categoryId IS NULL
+            OR (:categoryId = -1 AND task.category IS NULL)
+            OR category.id = :categoryId
+        )
         ORDER BY task.dueDate ASC NULLS LAST
         """)
-    List<Task> searchTasks(@Param("keyword") String keyword);
+    List<Task> searchTasks(@Param("keyword") String keyword,
+                           @Param("categoryId") Long categoryId);
 
 }
