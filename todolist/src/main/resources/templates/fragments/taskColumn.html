@@ -86,14 +86,14 @@
                             Modifier
                         </a>
 
-                        <!-- Formulaire de suppression de la tâche -->
-                        <form th:action="@{/task/delete}" method="post">
+                        <!-- Formulaire de suppression de la tâche avec confirmation JavaScript -->
+                        <!-- La fonction confirm() permet d'annuler l'envoi du formulaire si l'utilisateur refuse la suppression -->
+                        <form th:action="@{/task/delete}" method="post"
+                              onsubmit="return confirm('Voulez-vous vraiment supprimer cette tâche ?');">
 
-                            <input type="hidden" name="id"
-                                   th:value="${task.id}">
+                            <input type="hidden" name="id" th:value="${task.id}">
 
-                            <button type="submit"
-                                    class="btn btn-outline-danger btn-sm">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
                                 Supprimer
                             </button>
 
