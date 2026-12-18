@@ -78,15 +78,6 @@ public class TaskService {
     }
 
     /**
-     * Récupère l'ensemble des tâches enregistrées.
-     *
-     * @return liste des tâches
-     */
-    public List<Task> getAllTasks() {
-        return taskRepository.findAll();
-    }
-
-    /**
      * Recherche les tâches par mot-clé dans le nom ou la description, sans distinction de casse.
      * Les tâches sont triées par date d'échéance croissante, les tâches sans échéance étant placées à la fin.
      *
