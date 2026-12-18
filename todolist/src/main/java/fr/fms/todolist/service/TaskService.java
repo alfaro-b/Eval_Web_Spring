@@ -78,27 +78,32 @@ public class TaskService {
     }
 
     /**
-     * Recherche les tâches par mot-clé dans le nom ou la description, sans distinction de casse.
-     * Les tâches sont triées par date d'échéance croissante, les tâches sans échéance étant placées à la fin.
+     * Recherche les tâches par mot-clé dans le nom ou la description,
+     * sans distinction de casse, avec un filtre facultatif par catégorie.
+     * Les tâches sont triées par date d'échéance croissante,
+     * les tâches sans échéance étant placées à la fin.
      *
      * @param keyword mot-clé recherché
-     * @return liste des tâches correspondant à la recherche
+     * @param categoryId identifiant de la catégorie, null pour toutes les tâches, -1 pour les tâches sans catégorie
+     * @return liste des tâches correspondant aux critères de recherche
      */
-    public List<Task> searchTasks(String keyword) {
-        return taskRepository.searchTasks(keyword);
+    public List<Task> searchTasks(String keyword, Long categoryId) {
+        return taskRepository.searchTasks(keyword, categoryId);
     }
 
     /**
-     * Recherche les tâches par mot-clé et par statut en conservant le tri par date d'échéance.
+     * Recherche les tâches par mot-clé, catégorie et statut
+     * en conservant le tri par date d'échéance.
      *
      * @param keyword mot-clé recherché
+     * @param categoryId identifiant de la catégorie, null pour toutes les tâches, -1 pour les tâches sans catégorie
      * @param taskStatus statut des tâches recherchées
      * @return liste des tâches correspondantes triées par échéance
      */
-    public List<Task> getTasksByStatus(String keyword, TaskStatus taskStatus) {
+    public List<Task> getTasksByStatus(String keyword, Long categoryId, TaskStatus taskStatus) {
 
-        // Recherche des tâches correspondant au mot-clé
-        List<Task> tasks = searchTasks(keyword);
+        // Recherche des tâches correspondant au mot-clé et au filtre de catégorie
+        List<Task> tasks = searchTasks(keyword, categoryId);
 
         // Création d'une liste pour les tâches du statut demandé
         List<Task> filteredTasks = new ArrayList<>();
