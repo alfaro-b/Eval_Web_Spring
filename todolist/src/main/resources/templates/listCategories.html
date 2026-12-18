@@ -31,6 +31,12 @@
             <!-- Contenu de la carte -->
             <div class="card-body">
 
+                <!-- Message de succès transmis après redirection -->
+                <div class="alert alert-success"
+                     th:if="${successMessage != null}"
+                     th:text="${successMessage}">
+                </div>
+
                 <!-- Affichage des erreurs métier après redirection -->
                 <div class="alert alert-danger"
                      th:if="${errorMessage != null}"
