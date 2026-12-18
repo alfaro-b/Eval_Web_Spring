@@ -128,24 +128,36 @@ public class TaskController {
     }
 
     /**
-     * Enregistre une tâche après validation des données saisies.
+     * Crée ou modifie une tâche après validation des données saisies
+     * et transmet un message de succès après redirection.
      *
      * @param task tâche à enregistrer
      * @param bindingResult résultat de la validation
      * @param model modèle contenant les données transmises à la vue
+     * @param redirectAttributes permet de transmettre un message après redirection
      * @return formulaire en cas d'erreur ou redirection vers l'accueil
      */
     @PostMapping("/task/save")
     public String saveTask(@ModelAttribute("task") @Valid Task task,
                            BindingResult bindingResult,
-                           Model model) {
+                           Model model,
+                           RedirectAttributes redirectAttributes) {
 
         if(bindingResult.hasErrors()) {
             model.addAttribute("categories", categoryService.getAllCategories());
             return "task";
         }
 
+        // Préparation du message selon le type d'opération
+        String successMessage = task.getId() == null
+                ? "La tâche a bien été créée."
+                : "La tâche a bien été modifiée.";
+
+        // Enregistrement de la tâche
         taskService.saveTask(task);
+
+        // Transmission du message de succès après redirection
+        redirectAttributes.addFlashAttribute("successMessage", successMessage);
 
         return "redirect:/index";
     }
