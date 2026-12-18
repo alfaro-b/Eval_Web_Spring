@@ -57,8 +57,10 @@
                                    th:href="@{/category(id=${category.id})}">
                                     Modifier
                                 </a>
-                                <!-- Formulaire de suppression de la catégorie -->
-                                <form th:action="@{/category/delete}" method="post">
+                                <!-- Formulaire de suppression de la catégorie avec confirmation Javascript-->
+                                <!-- La fonction confirm() permet d'annuler l'envoi du formulaire si l'utilisateur refuse la suppression -->
+                                <form th:action="@{/category/delete}" method="post"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');">
 
                                     <input type="hidden" name="id"
                                            th:value="${category.id}">
