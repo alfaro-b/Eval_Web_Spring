@@ -109,7 +109,8 @@ public class CategoryController {
     }
 
     /**
-     * Supprime une catégorie existante si aucune tâche ne lui est associée.
+     * Supprime une catégorie existante si aucune tâche ne lui est associée,
+     * et transmet un message de succès ou d'erreur après la redirection.
      *
      * @param id identifiant de la catégorie à supprimer
      * @param redirectAttributes permet de transmettre un message après redirection
@@ -121,6 +122,10 @@ public class CategoryController {
 
         try {
             categoryService.deleteCategory(id);
+
+            // Transmission du message de succès après la redirection
+            redirectAttributes.addFlashAttribute(
+                    "successMessage", "La catégorie a bien été supprimée.");
 
         } catch (IllegalStateException e) {
 
