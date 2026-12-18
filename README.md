@@ -5,7 +5,9 @@
 
 Application web de gestion de tâches réalisée dans le cadre de l'évaluation Spring de la formation CDA.
 
-L'application permet à un utilisateur d'organiser et de suivre ses tâches quotidiennes, de les classer par catégorie et de les visualiser selon leur statut : ToDo, In Progress ou Done.
+L'application permet à un utilisateur d'organiser et de suivre ses tâches
+quotidiennes, de les associer facultativement à une catégorie et de les
+visualiser selon leur statut : ToDo, In Progress ou Done.
 
 ## Fonctionnalités
 
@@ -14,10 +16,15 @@ L'application permet à un utilisateur d'organiser et de suivre ses tâches quot
 - Consulter les tâches enregistrées.
 - Ajouter, modifier et supprimer une tâche.
 - Rechercher une tâche par son nom ou sa description.
-- Associer une tâche à une catégorie.
-- Définir une date d'échéance.
+- Filtrer les tâches par catégorie, y compris les tâches sans catégorie.
+- Combiner la recherche par mot-clé et le filtre par catégorie.
+- Réinitialiser les critères de recherche.
+- Associer facultativement une tâche à une catégorie.
+- Définir une date d'échéance facultative.
 - Modifier le statut d'une tâche.
 - Visualiser les tâches réparties en trois colonnes.
+- Trier les tâches par date d'échéance croissante, avec les tâches sans échéance en dernier.
+- Mettre en évidence les échéances dépassées.
 
 ### Gestion des catégories
 
@@ -32,6 +39,13 @@ L'application permet à un utilisateur d'organiser et de suivre ses tâches quot
 - Contrôle de la longueur des noms.
 - Gestion des doublons de catégories.
 - Affichage des messages d'erreur dans l'interface.
+
+### Ergonomie et expérience utilisateur
+
+- Demande de confirmation avant la suppression d'une tâche ou d'une catégorie.
+- Affichage de messages de succès après la création, la modification ou la suppression.
+- Affichage de messages d'erreur en cas de non-respect des règles métier.
+- Utilisation de Bootstrap pour harmoniser les interfaces.
 
 ## Technologies utilisées
 
@@ -48,6 +62,7 @@ L'application permet à un utilisateur d'organiser et de suivre ses tâches quot
 - Jakarta Validation
 - Maven
 - Git / GitHub
+- JavaScript (confirmation avant suppression)
 
 ## Architecture du projet
 
@@ -214,7 +229,7 @@ Le dossier `docs` contient les documents de conception du projet :
 ## Améliorations possibles
 
 - Amélioration de la gestion des exceptions.
-- Ajout d'une confirmation avant suppression.
-- Ajout d'un filtre par catégorie.
-- Tri des tâches par date d'échéance.
+- Ajout de tests unitaires et d'intégration.
+- Ajout d'un affichage des tâches par semaine ou sous forme de calendrier.
+- Ajout d'une authentification permettant à chaque utilisateur de gérer ses propres tâches.
 
